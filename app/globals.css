@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color tokens */
+  --color-bg-base: #0e0e10;
+  --color-bg-elev: #161618;
+  --color-bg-elev2: #1d1d20;
+  --color-border-line: #26262b;
+  --color-ink-base: #f5f3ee;
+  --color-ink-dim: #8a8a92;
+  --color-accent: #d4ff3f;
+  --color-accent-soft: rgba(212, 255, 63, 0.12);
+
+  /* Font families */
+  --font-display: var(--font-fraunces), serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0e0e10;
+  color: #f5f3ee;
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+/* Grain overlay on the canvas background */
+.grain-overlay::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  z-index: 0;
+}
